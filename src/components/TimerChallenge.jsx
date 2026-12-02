@@ -1,0 +1,32 @@
+import { useState } from 'react';
+let timer;
+export default function TimerChallenge({title, targetTime}){
+    const [timerExpired, setTimerExpired] = useState(false);
+    const [timerStarted, setTimerStarted] = useState(false);
+    
+    function handleStart(){
+        timer = setTimeout(() => {
+            setTimerExpired(true);
+        }, targetTime * 1000);
+        setTimerStarted(true);
+    }
+    function handleStop(){
+        clearTimeout(timer);
+    }
+
+    return <section className="challenge">
+        <h2>{title}</h2>
+        {timerExpired && <p>You failed!</p>}
+        <p className="challenge-time">
+            {targetTime} second{targetTime > 1 ? 's': ''}
+        </p>
+        <p>
+            <button onClick={timerStarted ? handleStop : handleStart}>
+            {timerStarted ? 'Stop' : 'Start'}
+            </button>
+        </p>
+        <p className="active">
+            {timerStarted ? 'Timer is running...' : 'Timer Inactive'}
+        </p>
+    </section>
+}
